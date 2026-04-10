@@ -415,9 +415,11 @@ Q3D.E = function (id) {
 			app.loadingManager.isLoading = false;
 			app.sceneLoaded = true;
 			app.dispatchEvent({type: "sceneLoaded"});
+			E("customLoadingScreen").classList.add("fadeout");
 		},
 		function (url, loaded, total) {   // onProgress
 			E("progressbar").style.width = (loaded / total * 100) + "%";
+			E("customLoadingScreenText").textContent = `Creating ${app.peaks[Math.round((loaded / total) * app.peaks?.length)]}`;
 		},
 		function () {   // onError
 			app.loadingManager.isLoading = false;

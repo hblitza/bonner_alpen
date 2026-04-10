@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 <base target="_blank">
 <link rel="stylesheet" type="text/css" href="./Qgis2threejs.css">
+<link href="https://fonts.cdnfonts.com/css/norwester" rel="stylesheet">
 <style type="text/css">
 #popup, #header, #layerpanel {
   left: 36px;
@@ -76,9 +77,11 @@
       </table>
 
       <h1>About</h1>
-      <div id="about"><img src="./Qgis2threejs.png">
-        This page was made with <a href="https://www.qgis.org/">QGIS</a> and <a href="https://github.com/minorua/Qgis2threejs">Qgis2threejs</a> plugin (version 2.9.4).
-        <div>Powered by <a href="https://threejs.org/">three.js</a>
+      <div id="about">
+        <i class="aboutles">Les Alpes de Bonn  </i>  was made with <a href="https://www.qgis.org/">QGIS</a> and <a href="https://github.com/minorua/Qgis2threejs">Qgis2threejs</a>.
+        Mountains: DGM NRW (<a href="http://dcat-ap.de/def/licenses/dl-zero-de/2.0">Datenlizenz Deutschland – Zero– Version 2.0</a>).
+        Peaks, water bodies and streams: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap Mitwirkende</a>.<br>
+        Idea and contact: 
         <span id="lib_proj4js"> and <a href="https://trac.osgeo.org/proj4js/">Proj4js</a></span>.</div>
       </div>
     </div>
@@ -87,6 +90,10 @@
 
 <!-- progress bar -->
 <div id="progress"><div id="progressbar"></div></div>
+<div id="customLoadingScreen">
+  <div id="customTitle">Les Alpes de Bonn</div>  
+  <div id="customLoadingScreenText">LOADING</div>
+</div>
 
 <!-- menu -->
 <div id="toolbtns">
@@ -112,7 +119,7 @@
   <div id="nextbtn"></div>
 </div>
 
-<script>
+<script type="module">
 Q3D.Config.bgColor = 0xffffff;
 Q3D.Config.viewpoint = {lookAt:{x:374261.1287475985,y:5614454.13818213,z:0},pos:{x:368929.2753488574,y:5619701.810065861,z:209.97921575284533}};
 Q3D.Config.animation.enabled = true;
@@ -122,6 +129,9 @@ var container = document.getElementById("view"),
     gui = Q3D.gui;
 
 app.init(container);       // initialize viewer
+const peakData = await fetch("./data/peaks.json");
+const peaks = await peakData.json();
+app.peaks = peaks;
 
 // load the scene
 app.loadSceneFile("./data/index/scene.json", function (scene) {

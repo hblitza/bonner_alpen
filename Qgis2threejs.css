@@ -3,6 +3,63 @@
 SPDX-License-Identifier: MIT
 https://github.com/minorua/Qgis2threejs
 */
+#customLoadingScreen {
+  top: 5px;
+  position: absolute  ;
+  container-type: inline-size;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 1);
+  font-family: 'Courier New', Courier, monospace;
+  z-index: 10000;
+}
+
+#customTitle {
+  font-size: 9cqw; /* scales with container width */
+  text-align: center;
+  white-space: nowrap;
+  background: linear-gradient(to right, #1d91c0, #c7e9b4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: 'Norwester', sans-serif;
+  animation: pulse 10s ease-in-out infinite;
+}
+
+.aboutles {
+  background: linear-gradient(to right, #1d91c0, #c7e9b4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: 'Norwester', sans-serif;
+}
+
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+#customLoadingScreenText {
+  font-size: 3cqw;
+  margin-top: 2rem;
+}
+
+#customLoadingScreen.fadeout {
+  transition: opacity .4s;
+  display: none;
+}
 
 body {
   font-family: arial, sans-serif;
