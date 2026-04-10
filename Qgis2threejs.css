@@ -140,6 +140,8 @@ body {
   height: 5px;
   background-color: #2196F3;
   opacity: 1;
+  z-index: 10000;
+  position: absolute;
 }
 
 #progressbar.fadeout {
