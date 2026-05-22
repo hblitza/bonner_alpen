@@ -120,6 +120,20 @@
 </div>
 
 <script type="module">
+const checkWebGL = async () => {
+  if (window.WebGL2RenderingContext) {
+    const canvas = document.createElement("canvas");
+    if (canvas.getContext("webgl2")) {
+      return true;
+    }
+  }
+  document.querySelector("#customTitle").textContent = "";
+  document.querySelector("#customLoadingScreenText").textContent = "Activate WebGL and come back";
+  await new Promise(r => setTimeout(r, 2000));
+  window.location.href = "https://webglreport.com/?v=2";
+};
+await checkWebGL();
+
 Q3D.Config.bgColor = 0xffffff;
 Q3D.Config.viewpoint = {lookAt:{x:374261.1287475985,y:5614454.13818213,z:0},pos:{x:368929.2753488574,y:5619701.810065861,z:209.97921575284533}};
 Q3D.Config.animation.enabled = true;
